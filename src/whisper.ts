@@ -45,6 +45,9 @@ const modelPathOrName = (mn: string, mp: string) => {
 const getFlags = (flags: IFlagTypes): string => {
   let s = "";
 
+  // language support (added for multilingual transcription)
+  if (flags["language"]) s += " -l " + flags["language"];
+
   // output files
   if (flags["gen_file_txt"]) s += " -otxt";
   if (flags["gen_file_subtitle"]) s += " -osrt";
